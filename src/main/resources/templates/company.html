@@ -1,0 +1,63 @@
+<!-- src/main/resources/templates/company-list.html -->
+<div class="card">
+    <div class="card-header">
+        <div class="card-tools">
+            <a th:href="@{/companies/new}" class="btn btn-sm btn-primary">
+                <i class="fas fa-plus"></i> Thêm mới
+            </a>
+        </div>
+    </div>
+    <div th:if="${#lists.isEmpty(companyPage)}" class="text-center">
+        <p>Chưa có công ty nào. <a th:href="@{/companies/new}">Tạo công ty đầu tiên</a></p>
+    </div>
+    <div class="card-body">
+        <table id="companyTable" class="table table-bordered table-striped" th:unless="${#lists.isEmpty(companyPage)}">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Tên công ty</th>
+                <th>Địa chỉ</th>
+                <th>Website</th>
+                <th>Email</th>
+                <th>Hành động</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="company : ${companyPage.content}">
+                <td th:text="${company.id}"></td>
+                <td th:text="${company.name}"></td>
+                <td th:text="${company.address}"></td>
+                <td th:text="${company.website}"></td>
+                <td th:text="${company.email}"></td>
+                <td>
+                    <a th:href="@{'/companies/edit/' + ${company.id}}" class="btn btn-sm btn-warning">
+                        <i class="fas fa-edit"></i>
+                    </a>
+                    <a th:href="@{'/companies/delete/' + ${company.id}}" class="btn btn-sm btn-danger"
+                       onclick="return confirm('Xóa công ty này?')">
+                        <i class="fas fa-trash"></i>
+                    </a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- DataTable Script -->
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap4.min.js"></script>
+<script>
+    $(function () {
+        $('#companyTable').DataTable({
+            "paging": true,
+            "lengthChange": false,
+            "searching": true,
+            "ordering": true,
+            "info": true,
+            "autoWidth": false,
+            "responsive": true,
+            "language": { "url": "//cdn.datatables.net/plug-ins/1.13.6/i18n/vi.json" }
+        });
+    });
+</script>

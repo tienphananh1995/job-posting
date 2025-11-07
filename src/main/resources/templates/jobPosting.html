@@ -1,0 +1,67 @@
+<!-- src/main/resources/templates/job-list.html -->
+<div class="card">
+    <div class="card-header">
+        <h3 class="card-title">Danh sách Công việc</h3>
+        <div class="card-tools">
+            <a th:href="@{/job-postings/new}" class="btn btn-sm btn-primary">
+                <i class="fas fa-plus"></i> Thêm mới
+            </a>
+        </div>
+    </div>
+    <div class="card-body">
+        <table id="jobTable" class="table table-bordered table-striped">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Tiêu đề</th>
+                <th>Công ty</th>
+                <th>Mô tả</th>
+                <th>Vị trí</th>
+                <th>Mức lương</th>
+                <th>Loại công việc</th>
+                <th>Ngày đăng</th>
+                <th>Hành động</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="job : ${jobPage.content}">
+                <td th:text="${job.id}"></td>
+                <td th:text="${job.title}"></td>
+                <td th:text="${job.company}"></td>
+                <td th:text="${job.description}"></td>
+                <td th:text="${job.location}"></td>
+                <td th:text="${job.jobType}"></td>
+                <td th:text="${job.salary}"></td>
+                <td th:text="${#temporals.format(job.postedDate, 'dd/MM/yyyy')}"></td>
+                <td>
+                    <a th:href="@{/job-postings/edit/${job.id}}" class="btn btn-sm btn-warning">
+                        <i class="fas fa-edit"></i>
+                    </a>
+                    <a th:href="@{/job-postings/delete/${job.id}}" class="btn btn-sm btn-danger"
+                       onclick="return confirm('Xóa công việc này?')">
+                        <i class="fas fa-trash"></i>
+                    </a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- DataTable Script -->
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap4.min.js"></script>
+<script>
+    $(function () {
+        $('#jobTable').DataTable({
+            "paging": true,
+            "lengthChange": false,
+            "searching": true,
+            "ordering": true,
+            "info": true,
+            "autoWidth": false,
+            "responsive": true,
+            "language": { "url": "//cdn.datatables.net/plug-ins/1.13.6/i18n/vi.json" }
+        });
+    });
+</script>
